@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسواق الرشيد | أهلاً بكم</title>
+<meta name="description" content="أهلاً بكم في أسواق الرشيد. نسعد بخدمتكم ونسهّل وصولكم إلى فروعنا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== الهوية البصرية المستوحاة من الشعار ===== */
+:root {
+  --gold: #cda34f; /* الذهبي من الشعار */
+  --gold-hover: #b88e3a;
+  --gold-light: #f4ecd8;
+  --dark: #1a1a1a; /* الفحمي */
+  --dark-soft: #2a2a2a;
+  --ivory: #faf9f6; /* العاجي */
+  --white: #ffffff;
+  --text-gray: #666666;
+  --transition: all 0.3s ease;
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+  --shadow-lg: 0 20px 40px rgba(205, 163, 79, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background-color: var(--ivory);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== الواجهة الرئيسية (Hero) ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+  background: radial-gradient(circle at center, var(--white) 0%, var(--ivory) 100%);
+  position: relative;
+}
+
+/* الشعار */
+.hero-logo {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+  margin-bottom: 30px;
+  animation: fadeInDown 1s ease forwards;
+  /* إضافة فلتر خفيف لضمان تناسق الألوان إذا لزم الأمر */
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+}
+
+/* العناوين */
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.2s forwards;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--text-gray);
+  max-width: 500px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.4s forwards;
+}
+
+/* الأزرار */
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.6s forwards;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--gold);
+  color: var(--white);
+  box-shadow: 0 8px 24px rgba(205, 163, 79, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(205, 163, 79, 0.4);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--dark);
+  border-color: var(--dark);
+}
+
+.btn-outline:hover {
+  background-color: var(--dark);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== قسم الفروع ===== */
+.branches-section {
+  padding: 100px 0;
+  background-color: var(--white);
+  border-top: 1px solid var(--gold-light);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--gold);
+  border-radius: 2px;
+}
+
+/* شبكة البطاقات */
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.branch-card {
+  background: var(--ivory);
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  padding: 30px 20px;
+  text-align: center;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.branch-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+  background: var(--white);
+}
+
+.branch-icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--gold-light);
+  color: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+
+.branch-card:hover .branch-icon {
+  background-color: var(--gold);
+  color: var(--white);
+}
+
+.branch-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.branch-city {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.branch-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+
+.branch-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--dark);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 50px;
+  background-color: transparent;
+  border: 1px solid #ddd;
+  transition: var(--transition);
+}
+
+.branch-btn:hover {
+  background-color: var(--dark);
+  color: var(--white);
+  border-color: var(--dark);
+}
+
+.branch-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===== قسم التواصل ===== */
+.contact-section {
+  padding: 80px 0;
+  background-color: var(--ivory);
+  text-align: center;
+}
+
+.contact-card {
+  background-color: var(--white);
+  border: 1px solid var(--gold-light);
+  border-radius: 24px;
+  padding: 60px 30px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.contact-card h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.contact-card p {
+  color: var(--text-gray);
+  margin-bottom: 30px;
+}
+
+.btn-whatsapp {
+  background-color: var(--dark);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-whatsapp svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== التذييل ===== */
+.site-footer {
+  background-color: var(--dark);
+  color: var(--white);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-logo {
+  max-width: 140px;
+  height: auto;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.site-footer p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+/* ===== الحركات (Animations) ===== */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== التجاوب (Responsive) ===== */
+@media (max-width: 992px) {
+  .branches-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btn {
+    width: 100%;
+  }
+  .branches-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-card {
+    padding: 40px 20px;
+  }
+  .btn-whatsapp {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== الواجهة الرئيسية ===== -->
+<section class="hero">
+  <!-- تم استخدام رابط الشعار المباشر هنا -->
+  <img src="https://www.alrsheed.net/assets/images/%D8%B4%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B1%D8%B4%D9%8A%D8%AF3.png" alt="شعار أسواق الرشيد" class="hero-logo">
+  
+  <h1>أهلاً بكم في أسواق الرشيد</h1>
+  <p>نسعد بخدمتكم، ونسهّل وصولكم إلى فروعنا.</p>
+  
+  <div class="hero-actions">
+    <a href="https://wa.me/966538080980" target="_blank" rel="noopener" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      تواصل معنا
+    </a>
+    <a href="#branches" class="btn btn-outline">
+      استعرض فروعنا
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ===== قسم الفروع ===== -->
+<section class="branches-section" id="branches">
+  <div class="container">
+    <div class="section-header">
+      <h2>فروعنا بالقرب منكم</h2>
+    </div>
+
+    <div class="branches-grid">
+      <!-- الرياض - الروابي -->
+      <div class="branch-card">
+        <div class="branch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="branch-city">الرياض</div>
+        <h3 class="branch-name">فرع الروابي</h3>
+        <a href="https://maps.app.goo.gl/ZENjgBn6yFidXHB5A" target="_blank" rel="noopener" class="branch-btn">
+          الموقع على الخريطة
+        </a>
+      </div>
+
+      <!-- الرياض - النسيم -->
+      <div class="branch-card">
+        <div class="branch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="branch-city">الرياض</div>
+        <h3 class="branch-name">فرع النسيم</h3>
+        <a href="https://maps.app.goo.gl/feeCDZkYngsybv357" target="_blank" rel="noopener" class="branch-btn">
+          الموقع على الخريطة
+        </a>
+      </div>
+
+      <!-- الرياض - المنصورة -->
+      <div class="branch-card">
+        <div class="branch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="branch-city">الرياض</div>
+        <h3 class="branch-name">فرع المنصورة</h3>
+        <a href="https://maps.app.goo.gl/rcdt6ZJ2Uux1AL6D6" target="_blank" rel="noopener" class="branch-btn">
+          الموقع على الخريطة
+        </a>
+      </div>
+
+      <!-- الرياض - الواحة -->
+      <div class="branch-card">
+        <div class="branch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="branch-city">الرياض</div>
+        <h3 class="branch-name">فرع الواحة</h3>
+        <a href="https://maps.app.goo.gl/zvXxm9cyeJeu5JyX8" target="_blank" rel="noopener" class="branch-btn">
+          الموقع على الخريطة
+        </a>
+      </div>
+
+      <!-- الدمام - الشاطئ مول -->
+      <div class="branch-card">
+        <div class="branch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="branch-city">الدمام</div>
+        <h3 class="branch-name">الشاطئ مول</h3>
+        <a href="https://maps.app.goo.gl/ZLiHAmHvcC23wj1b7" target="_blank" rel="noopener" class="branch-btn">
+          الموقع على الخريطة
+        </a>
+      </div>
+
+      <!-- بريدة - البساتين -->
+      <div class="branch-card">
+        <div class="branch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="branch-city">بريدة</div>
+        <h3 class="branch-name">فرع البساتين</h3>
+        <a href="https://maps.app.goo.gl/LpaVnC9eYnFLEmh9A" target="_blank" rel="noopener" class="branch-btn">
+          الموقع على الخريطة
+        </a>
+      </div>
+
+      <!-- خميس مشيط - أصداف مول -->
+      <div class="branch-card">
+        <div class="branch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="branch-city">خميس مشيط</div>
+        <h3 class="branch-name">أصداف مول</h3>
+        <a href="https://maps.app.goo.gl/mmYBMZ8kEdN1xYeW8" target="_blank" rel="noopener" class="branch-btn">
+          الموقع على الخريطة
+        </a>
+      </div>
+
+      <!-- حائل - البحيرة -->
+      <div class="branch-card">
+        <div class="branch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="branch-city">حائل</div>
+        <h3 class="branch-name">فرع البحيرة</h3>
+        <a href="https://maps.app.goo.gl/L2e9rwj87EVXT3d76" target="_blank" rel="noopener" class="branch-btn">
+          الموقع على الخريطة
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== قسم التواصل ===== -->
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-card">
+      <h2>تواصل معنا، نسعد بخدمتك</h2>
+      <p>فريقنا جاهز للرد على استفساراتكم في أي وقت</p>
+      <a href="https://wa.me/966538080980" target="_blank" rel="noopener" class="btn-whatsapp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        تواصل معنا عبر واتساب
+      </a>
+    </div>
+  </div>
+</section>
+
+
+</body>
+</html>
